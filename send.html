@@ -25,7 +25,7 @@ h1{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(34
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .row button,.row a{flex:1 1 130px;min-height:50px;display:flex;align-items:center;justify-content:center;border:0;border-radius:14px;padding:10px 12px;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
 .shuffle{background:#063b4c;color:#fff}.copy{background:var(--sun);color:#0b2a35}.wa{background:#25d366;color:#07351b}
-.row button.mask{background:light-dark(#0b2a35,#1d5a6b);color:#fff;border:2px solid light-dark(#0b2a35,#7ec8d4)}.row a.mail{background:#fff;color:#0b2a35;border:2px solid #0b2a35}
+.row button.mask,.row button.subject{background:light-dark(#0b2a35,#1d5a6b);color:#fff;border:2px solid light-dark(#0b2a35,#7ec8d4)}.row a.mail,.row a.preview{background:#fff;color:#0b2a35;border:2px solid #0b2a35}
 #done{min-height:22px;margin-top:10px;font-weight:700;color:light-dark(#07351b,#9be7b0)}
 label{display:block;font-weight:800;font-size:14px;margin:22px 0 6px}
 input{width:100%;min-height:48px;padding:10px 14px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--cardink)}
@@ -51,6 +51,10 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 </div>
 <div class="row">
 <button class="mask" id="mask" type="button">Copy masked link (HTML)</button>
+<button class="subject" id="subject" type="button">Copy subject</button>
+</div>
+<div class="row">
+<a class="preview" id="preview" target="_blank" rel="noopener">Preview link</a>
 <a class="mail" id="mail">Open in Email</a>
 </div>
 <div id="done" aria-live="polite"></div>
@@ -74,7 +78,7 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <li>If they panic before they click, just tell them straight away it's a prank.</li>
 </ul>
 </details>
-<p class="note"><b>Copy</b> grabs the raw URL. <b>Copy masked link (HTML)</b> pastes your custom hyperlink text into Gmail or Outlook. WhatsApp and Email open ready to send.</p>
+<p class="note"><b>Copy</b> grabs the raw URL. <b>Copy masked link (HTML)</b> pastes your custom hyperlink text into Gmail or Outlook. <b>Copy subject</b> grabs the email subject. <b>Preview link</b> opens the exact personalised page. WhatsApp and Email open ready to send. Mode and masked link text stay saved on this phone.</p>
 </main>
 <script>{
 const PARTNER={
@@ -138,6 +142,7 @@ const DEF_PARTNER="https://davidshuvalov.github.io/cybersecurity/";
 const DEF_FRIENDS="https://davidshuvalov.github.io/cybersecurity/flamecheck.html";
 const DEF_GOSSIP="https://davidshuvalov.github.io/cybersecurity/screenshots.html";
 const DEF_LINK_TEXT="See it here";
+const PREFS_KEY="baitshop";
 let s={mode:"friends",tone:"match",i:0,link:DEF_FRIENDS,name:"",partner:"",about:"",linkText:DEF_LINK_TEXT};
 const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=()=>(s.name||'').trim().slice(0,40);
@@ -153,9 +158,16 @@ function linkOut(){const q=[];if(nm())q.push('name='+encodeURIComponent(nm()));i
 function text(){return line()+" "+linkOut()}
 function maskedHtml(){return '<p>'+esc(line())+' <a href="'+esc(linkOut())+'">'+esc(linkText())+'</a></p>'}
 function maskedPlain(){return line()+' '+linkText()+': '+linkOut()}
+const mailSubject=()=>s.mode==='friends'?'FlameCheck match':'You need to see this';
 function paint(){const L=linkOut();$('msg').innerHTML=esc(line())+' <a href="'+esc(L)+'" target="_blank" rel="noopener">'+esc(linkText())+'</a>';
  $('wa').href="https://wa.me/?text="+encodeURIComponent(text());
- $('mail').href="mailto:?subject="+encodeURIComponent(s.mode==='friends'?'FlameCheck match':s.mode==='gossip'?'You need to see this':'You need to see this')+"&body="+encodeURIComponent(text())}
+ $('preview').href=L;
+ $('mail').href="mailto:?subject="+encodeURIComponent(mailSubject())+"&body="+encodeURIComponent(text())}
+function savePrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify({mode:s.mode,linkText:s.linkText||DEF_LINK_TEXT}))}catch(_){}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(PREFS_KEY)||'null');if(!p)return;
+ if(p.mode==='friends'||p.mode==='gossip'||p.mode==='partner'){s.mode=p.mode;s.tone=tones()[0][0];s.i=0;s.link=defLink()}
+ if(typeof p.linkText==='string'&&p.linkText.trim())s.linkText=p.linkText.trim().slice(0,80);
+}catch(_){}}
 function paintExtraFields(){
  const friends=s.mode==='friends',gossip=s.mode==='gossip';
  $('partner-label').hidden=!friends;$('partner').hidden=!friends;
@@ -169,7 +181,7 @@ function paintModes(){
   if(k==='partner')b.className='partner';
   b.onclick=()=>{if(s.mode===k)return;s.mode=k;s.tone=tones()[0][0];s.i=0;s.link=defLink();$('done').textContent='';
    $('sub').textContent=subCopy();
-   $('name').placeholder='e.g. Sarah';snap();draw()};
+   $('name').placeholder='e.g. Sarah';savePrefs();snap();draw()};
   return b}));
 }
 function draw(){
@@ -181,6 +193,7 @@ function draw(){
 }
 $('shuffle').onclick=()=>{const n=bank()[s.tone].length;s.i=(s.i+1+Math.floor(Math.random()*(n-1)))%n;$('done').textContent='';snap();draw()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('done').textContent=s.mode==='partner'?'Copied — now paste it to your partner.':'Copied — now paste it to your mate.'}catch{$('done').textContent='Select the message above and copy it.'}};
+$('subject').onclick=async()=>{try{await navigator.clipboard.writeText(mailSubject());$('done').textContent='Subject copied — paste it into Gmail or Outlook.'}catch{$('done').textContent=mailSubject()}};
 $('mask').onclick=async()=>{
  const html=maskedHtml(),plain=maskedPlain();
  try{
@@ -202,15 +215,17 @@ $('link').addEventListener('input',e=>{s.link=e.target.value||defLink();snap();p
 $('name').addEventListener('input',e=>{s.name=e.target.value;snap();paint()});
 $('partner').addEventListener('input',e=>{s.partner=e.target.value;snap();paint()});
 $('about').addEventListener('input',e=>{s.about=e.target.value;snap();paint()});
-$('linkText').addEventListener('input',e=>{s.linkText=e.target.value;snap();paint()});
+$('linkText').addEventListener('input',e=>{s.linkText=e.target.value;savePrefs();snap();paint()});
 const h=window.claude?.hot,snap=()=>h?.snapshot?.(()=>s);
 const go=d=>{
  if(d&&d.mode&&(d.mode==='partner'||d.mode==='friends'||d.mode==='gossip'))s=d;
  else if(d&&d.tone&&PARTNER[d.tone])s={mode:'partner',tone:d.tone,i:d.i||0,link:d.link||DEF_PARTNER,name:d.name||'',partner:d.partner||'',about:d.about||'',linkText:d.linkText||DEF_LINK_TEXT};
+ else loadPrefs();
  if(s.partner==null)s.partner='';
  if(s.about==null)s.about='';
  if(s.linkText==null)s.linkText=DEF_LINK_TEXT;
  if(!bank()[s.tone]){s.tone=tones()[0][0];s.i=0}
+ savePrefs();
  draw()};
 h?.ready?h.ready(go):go(h?.data);
 }</script></body></html>

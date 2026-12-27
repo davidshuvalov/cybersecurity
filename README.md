@@ -13,15 +13,16 @@ phishing scams (Australian contacts).
   app called **FlameCheck** (no real brand, no login fields, no personal-data
   collection). Supports `?name=Alex` for the clicker and optional
   `?partner=Sam` for their spouse or partner (falls back to “your partner”).
-  After a short "Loading match…" beat it reveals the prank and teases how fast
-  they clicked, then runs the same style of quiz with mate-friendly copy.
+  After a short "Loading match…" beat it stamps **GOTCHA — PRANK**, teases how
+  fast they clicked, offers a pre-filled apology note, then runs a visual
+  scam-or-legit quiz. A 4/5 or 5/5 score unlocks a downloadable certificate.
 - **`screenshots.html`** — the gossip / betrayal friend version. A clearly
   fictional parody card called **The Tea Receipt** (no real messaging app, no
   login fields, no personal-data collection). Supports `?name=Alex` for the
   clicker and optional `?about=Jess` for the person who was supposedly talking
   smack (falls back to “your friend”). After a short "Loading screenshots…"
-  beat it reveals the prank, then runs the same style of quiz with drama-bait
-  copy.
+  beat it stamps **GOTCHA — PRANK**, then offers the same apology card, visual
+  quiz and certificate as FlameCheck.
 - **`send.html`** — the sender console ("The Bait Shop"). Opens in
   **FlameCheck (Cheating)** by default, with **Gossip / Betrayal** and
   **Partner** still available. Pick a tone, shuffle for a randomised opener
@@ -30,7 +31,9 @@ phishing scams (Australian contacts).
   FlameCheck mode, **Their partner's name** bakes `?partner=` into the
   FlameCheck link. In Gossip mode, **Who was 'talking'** bakes `?about=` into
   the Tea Receipt link. **Masked link text** sets the hyperlink words (default
-  “See it here”).
+  “See it here”). Mode and masked link text are remembered in the browser.
+  **Preview link** opens the personalised page, and **Copy subject** copies the
+  email subject.
 
 Live (once GitHub Pages is on):
 
@@ -43,10 +46,13 @@ Live (once GitHub Pages is on):
 
 On `send.html`, **Copy** grabs the raw URL. **Copy masked link (HTML)** copies
 rich text such as `<a href="…">See it here</a>` (or whatever you typed in
-**Masked link text**) plus a plain-text fallback. Paste that into Gmail or
-Outlook and the raw GitHub URL stays hidden behind your custom hyperlink text.
-**WhatsApp** and **Open in Email** open ready to send with the current opener
-and link.
+**Masked link text**) plus a plain-text fallback. **Copy subject** copies the
+email subject so you can paste subject and masked link into Gmail or Outlook.
+**Preview link** opens the exact personalised URL in a new tab. Paste the
+masked link into Gmail or Outlook and the raw GitHub URL stays hidden behind
+your custom hyperlink text. **WhatsApp** and **Open in Email** open ready to
+send with the current opener and link. The selected mode and masked link text
+stay saved in `localStorage` between visits.
 
 Use this only with people you know, and only as a joke that immediately reveals
 itself on the landing page.
