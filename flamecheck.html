@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlameCheck</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23ff5a3c'/></svg>">
-<meta name="description" content="A joke friend phishing test dressed as a fictional dating app called FlameCheck. Whoever opens the link learns straight away that it was a harmless cyber-prank, then plays a five-question scam or legit quiz and reads how to spot and handle phishing in Australia.">
+<meta name="description" content="A joke friend phishing test dressed as a fictional dating app called FlameCheck. Whoever opens the link learns straight away that it was a harmless prank about their partner, then plays a five-question scam or legit quiz and reads how to spot and handle phishing in Australia.">
 <noscript><style>#loading{display:none!important}#reveal[hidden],#after[hidden]{display:block!important}</style></noscript>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -49,8 +49,8 @@ FlameCheck</p>
 <p id="loading"><span class="pulse" aria-hidden="true"></span> Loading match…</p>
 <div id="reveal" hidden>
 <h1 id="h1">You clicked the link.</h1>
-<p class="joke"><b>Relax — nobody's actually on FlameCheck, and no details were collected.</b> This is a harmless cyber-prank from a mate. You just failed the friend phishing test.</p>
-<p class="joke">Also noted: you opened a mystery “match” link in <i>record time</i>. We'll get to what that says about you.</p>
+<p class="joke"><b>Relax — nobody's cheating, <span id="relax-partner">your partner</span> isn't on FlameCheck, and no details were collected.</b> This is a harmless prank from a friend.</p>
+<p class="joke">Also noted: you opened a link claiming <span id="punch-partner">your partner</span> was on a dating app in <i>record time</i>. That says a lot about you.</p>
 </div>
 </div>
 </div></section>
@@ -67,16 +67,16 @@ FlameCheck</p>
 <section class="report"><div>
 <div class="receipt">
 <h2>Trust report</h2>
-<p class="st">● Mate-level suspicion: missing</p>
+<p class="st">● Suspicion detected</p>
 <div class="line" id="subjrow" style="display:none"><span>Subject</span><b id="subj"></b></div>
-<div class="line"><span>Curiosity</span><b>Off the charts</b></div>
-<div class="line"><span>Skepticism</span><b>On smoko</b></div>
-<div class="line"><span>Seconds spent wondering if it was a scam</span><b>~0</b></div>
-<div class="line"><span>Willingness to tap a mate's mystery match</span><b>Immediate</b></div>
+<div class="line"><span>Trust in <span id="trust-partner">your partner</span></span><b>Needs work</b></div>
+<div class="line"><span>Seconds spent giving them the benefit of the doubt</span><b>~0</b></div>
+<div class="line"><span>Speed to open spicy gossip</span><b>Olympic</b></div>
+<div class="line"><span>Willingness to suspect the worst</span><b>Immediate</b></div>
 <p class="cap">Trust-o-meter</p>
 <div class="meter" role="img" aria-label="Trust-o-meter reading: needs work"><i></i></div>
 <p class="verdict" style="color:#c42d18;font-weight:800">Reading: needs work.</p>
-<p class="verdict">If this had been a real dodgy link from a hacked mate, opening it this fast is how group chats get cleaned out. We're not roasting you. We're just… noting it.</p>
+<p class="verdict">Opening this that fast is basically its own confession. We're not saying you suspected anything… we're just noting it. Maybe buy them a coffee before they find out.</p>
 </div>
 </div></section>
 <style>
@@ -89,8 +89,8 @@ FlameCheck</p>
 <style>.why dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0}.why dl div{background:var(--card);border-radius:18px;padding:18px 20px}dt{font-weight:800;font-size:19px;color:var(--hot)}dd{margin:4px 0 0}</style>
 <section class="why"><div>
 <h2>Why it worked on you</h2>
-<dl><div><dt>It hit a nerve</dt><dd>Curiosity, FOMO and a cheeky “match” make people tap before they think. The stronger the feeling, the slower you should go.</dd></div>
-<div><dt>It was vague</dt><dd>“You've got a match” gives no details, so the only way to find out is to click. That's the bait.</dd></div>
+<dl><div><dt>It hit a nerve</dt><dd>Curiosity, a partner's name and a cheeky “match” make people tap before they think. The stronger the feeling, the slower you should go.</dd></div>
+<div><dt>It was vague</dt><dd>“Your partner is on FlameCheck” gives no details, so the only way to find out is to click. That's the bait.</dd></div>
 <div><dt>You may have trusted the sender</dt><dd>Accounts get hacked and numbers get faked. A mate's name in the chat doesn't prove who wrote it.</dd></div>
 <div><dt>The link told you nothing</dt><dd>If you can't tell where a link goes, open the app or type the address yourself. Masked “See it here” links hide the real destination.</dd></div></dl>
 </div></section>
@@ -118,26 +118,30 @@ FlameCheck</p>
  *   FormSubmit:  https://formsubmit.co/ajax/<your-token>
  *   Formspree:   https://formspree.io/f/<your-id>
  *
- * The page POSTs only { name, page, clickedAt }. It does not collect IP
+ * The page POSTs only { name, partner, page, clickedAt }. `partner` is
+ * included only when `?partner=` is present. It does not collect IP
  * addresses, user agents, cookies, or any other visitor personal data.
  * If the endpoint is empty, blocked, or offline, the failure is ignored.
  */
 const ALERT_ENDPOINT = "";
 
 {
-const _P=new URLSearchParams(location.search),_N=(_P.get('name')||'').trim().slice(0,40);
-const label=_N;
+const _P=new URLSearchParams(location.search),_N=(_P.get('name')||'').trim().slice(0,40),_Partner=(_P.get('partner')||'').trim().slice(0,40);
+const label=_N,partnerLabel=_Partner||'your partner';
 if(_N){const _h=document.getElementById('h1');if(_h)_h.textContent='You clicked the link, '+_N+'.';
  const _s=document.getElementById('subj'),_r=document.getElementById('subjrow');if(_s&&_r){_s.textContent=_N;_r.style.display=''}}
+['relax-partner','punch-partner','trust-partner'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=partnerLabel});
 
 function pingAlert(){
  if(!ALERT_ENDPOINT)return;
  try{
+  const payload={name:label||'Someone',page:'FlameCheck',clickedAt:new Date().toISOString()};
+  if(_Partner)payload.partner=_Partner;
   fetch(ALERT_ENDPOINT,{
    method:'POST',
    keepalive:true,
    headers:{'Accept':'application/json','Content-Type':'application/json'},
-   body:JSON.stringify({name:label||'Someone',page:'FlameCheck',clickedAt:new Date().toISOString()})
+   body:JSON.stringify(payload)
   }).catch(()=>{});
  }catch(_){}
 }
