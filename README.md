@@ -1,25 +1,73 @@
 # cybersecurity
 
-A friendly family "phishing test". A partner sends their own partner a link; whoever
-clicks lands on an education page that reveals the joke and teaches how to spot and
-handle phishing scams (Australian contacts).
+A friendly "phishing test" you send to someone you know. Whoever clicks lands on
+an education page that reveals the joke and teaches how to spot and handle
+phishing scams (Australian contacts).
 
 ## Pages
 
-- **`index.html`** — the landing page. This is the link you send. It shows "you clicked
-  the link", runs a short scam-or-legit quiz, and explains what to do after clicking a
-  real phishing link.
-- **`send.html`** — the sender console ("The Bait Shop"). Pick a tone, shuffle for a
-  randomised opener with the link baked in, then copy it or open WhatsApp to send it
-  **from your own phone**.
+- **`index.html`** — the partner landing page. This is the original link. It shows
+  "you clicked the link", runs a short scam-or-legit quiz, and explains what to do
+  after clicking a real phishing link.
+- **`flamecheck.html`** — the friend version. A clearly fictional parody dating
+  app called **FlameCheck** (no real brand, no login fields, no personal-data
+  collection). Supports `?name=Alex`. After a short "Loading match…" beat it
+  reveals the prank, then runs the same style of quiz with mate-friendly copy.
+- **`send.html`** — the sender console ("The Bait Shop"). Toggle **Partner** vs
+  **Friends / FlameCheck**, pick a tone, shuffle for a randomised opener with the
+  link baked in, then copy it, copy a masked HTML hyperlink for Gmail or Outlook,
+  or open WhatsApp / email to send it **from your own phone**.
 
 Live (once GitHub Pages is on):
 
-- Landing page: https://davidshuvalov.github.io/cybersecurity/
+- Partner landing page: https://davidshuvalov.github.io/cybersecurity/
+- Friend FlameCheck page: https://davidshuvalov.github.io/cybersecurity/flamecheck.html
 - Sender console: https://davidshuvalov.github.io/cybersecurity/send.html
+
+## Sending a masked email link
+
+On `send.html`, **Copy masked link (HTML)** copies rich text such as
+`<a href="…">See it here</a>` plus a plain-text fallback. Paste that into Gmail
+or Outlook and the raw GitHub URL stays hidden behind the words "See it here".
+**Open in Email** starts a `mailto:` draft with the current opener and link.
+
+Use this only with people you know, and only as a joke that immediately reveals
+itself on the landing page.
+
+## Instant email click alerts (about 1 minute)
+
+`flamecheck.html` can email you when a mate opens the page. The public repo never
+stores your email address. You paste an **opaque endpoint URL** instead.
+
+1. Create a form endpoint with [FormSubmit.co](https://formsubmit.co) or
+   [Formspree](https://formspree.io) using your email on *their* site.
+2. Copy the ajax / form URL they give you:
+   - FormSubmit: `https://formsubmit.co/ajax/<your-token>`
+   - Formspree: `https://formspree.io/f/<your-id>`
+3. Open `flamecheck.html` and set the constant at the top of the `<script>`:
+
+   ```js
+   const ALERT_ENDPOINT = "https://formsubmit.co/ajax/<your-token>";
+   ```
+
+4. Commit and push. Leave `ALERT_ENDPOINT` as `""` to keep alerts off.
+
+When the endpoint is set, the page sends one silent `POST` with only:
+
+```json
+{ "name": "Alex", "page": "FlameCheck", "clickedAt": "2026-12-27T00:00:00.000Z" }
+```
+
+If no `?name=` is present, `name` is `"Someone"`. The page does not collect IP
+addresses, user agents, cookies, or any other visitor personal data. An empty,
+blocked, or offline endpoint fails silently.
+
+FormSubmit sends a one-time activation email the first time the endpoint is
+used; click that link so later alerts arrive.
 
 ## Notes
 
-No backend, no SMS gateway, no personal data collected. It is one person messaging
-someone they know — not a bulk or anonymous sender — and the link only ever leads to
-the education page.
+No backend of our own, no SMS gateway. Optional click alerts go only to the
+FormSubmit or Formspree endpoint you paste in. It is one person messaging
+someone they know — not a bulk or anonymous sender — and the link only ever
+leads to the education page.

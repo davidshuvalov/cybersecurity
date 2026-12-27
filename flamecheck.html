@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlameCheck</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23ff5a3c'/></svg>">
+<meta name="description" content="A joke friend phishing test dressed as a fictional dating app called FlameCheck. Whoever opens the link learns straight away that it was a harmless cyber-prank, then plays a five-question scam or legit quiz and reads how to spot and handle phishing in Australia.">
+<noscript><style>#loading{display:none!important}#reveal[hidden],#after[hidden]{display:block!important}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--flame:light-dark(#d63a1f,#ff8a62);--deep:light-dark(#6b1d12,#3a100c);--bg:light-dark(#fff8f3,#1a0c0a);--ink:light-dark(#2a1210,#ffe8dc);--sun:#ffd84d;--card:light-dark(#ffe4d6,#3a1c16);--hot:light-dark(#c42d18,#ff9b7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 14px}
+h1{font-size:clamp(36px,8vw,50px)}h2{font-size:34px}p{margin:0 0 14px}
+section,footer{padding:44px max(5vw,16px)}section>div{max-width:760px;margin:auto}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 20px;border:0;border-radius:14px;cursor:pointer;background:var(--sun);color:#2a1210}
+:focus-visible{outline:3px solid #ff5a6e;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:linear-gradient(165deg,var(--flame),var(--deep));color:#fff;padding-bottom:36px}
+.hero p{font-size:19px;max-width:36em}
+.match{background:#fff;color:#2a1210;border-radius:22px;padding:22px 22px 18px;max-width:460px;margin:8px auto 0;box-shadow:0 16px 40px #0005}
+.match .brand{display:flex;align-items:center;gap:10px;font-family:"Lilita One",Impact,sans-serif;font-size:28px;margin:0 0 4px;color:#c42d18}
+.match .kicker{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#8a3a28;margin:0 0 14px}
+.pulse{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff5a3c;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.55}}
+#loading{font-weight:800;margin:0}
+#reveal[hidden],#after[hidden]{display:none}
+.match h1{color:#2a1210;margin:8px 0 10px}
+.match .joke{font-size:17px;margin:0}
+.hero svg{display:block;width:72px;height:72px;flex:0 0 auto}
+</style>
+<section class="hero"><div>
+<div class="match" id="match">
+<p class="brand">
+<svg viewBox="0 0 72 72" role="img" aria-label="FlameCheck logo: a smiling flame wearing a check-mark badge">
+<circle cx="36" cy="36" r="34" fill="#ffe4d6"/>
+<path d="M36 10c8 12 18 16 18 30a18 18 0 1 1-36 0c0-8 5-14 9-18 1 6 4 9 7 10-1-8 0-16 2-22z" fill="#ff5a3c"/>
+<path d="M36 28c4 6 8 8 8 15a8 8 0 1 1-16 0c0-4 2-7 4-9 1 3 2 4 3 5 0-4 0-8 1-11z" fill="#ffd84d"/>
+<circle cx="30" cy="40" r="2.2" fill="#2a1210"/><circle cx="42" cy="40" r="2.2" fill="#2a1210"/>
+<path d="M31 47q5 4 10 0" fill="none" stroke="#2a1210" stroke-width="2" stroke-linecap="round"/>
+<circle cx="54" cy="54" r="12" fill="#1f8a4c"/>
+<path d="M48.5 54.2l3.4 3.4 7.2-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+FlameCheck</p>
+<p class="kicker">Profile Match · fictional app</p>
+<p id="loading"><span class="pulse" aria-hidden="true"></span> Loading match…</p>
+<div id="reveal" hidden>
+<h1 id="h1">You clicked the link.</h1>
+<p class="joke"><b>Relax — nobody's actually on FlameCheck, and no details were collected.</b> This is a harmless cyber-prank from a mate. You just failed the friend phishing test.</p>
+<p class="joke">Also noted: you opened a mystery “match” link in <i>record time</i>. We'll get to what that says about you.</p>
+</div>
+</div>
+</div></section>
+<div id="after" hidden>
+<style>
+.report{background:var(--deep);color:#fff}
+.receipt{background:#fff;color:#2a1210;border-radius:16px;padding:22px;max-width:460px;margin:0 auto;box-shadow:0 12px 34px #0004}
+.receipt h2{color:#2a1210;font-size:27px;margin:0 0 2px}.receipt .st{font-size:14px;color:#c42d18;font-weight:800;margin:0 0 16px}
+.line{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #e4cfc6}
+.line b{font-weight:800;text-align:right}.cap{font-weight:800;margin:16px 0 4px}
+.meter{height:14px;border-radius:7px;background:#f0e0d8;overflow:hidden}.meter i{display:block;height:100%;width:24%;background:#c42d18}
+.verdict{margin:12px 0 0;font-size:15px}
+</style>
+<section class="report"><div>
+<div class="receipt">
+<h2>Trust report</h2>
+<p class="st">● Mate-level suspicion: missing</p>
+<div class="line" id="subjrow" style="display:none"><span>Subject</span><b id="subj"></b></div>
+<div class="line"><span>Curiosity</span><b>Off the charts</b></div>
+<div class="line"><span>Skepticism</span><b>On smoko</b></div>
+<div class="line"><span>Seconds spent wondering if it was a scam</span><b>~0</b></div>
+<div class="line"><span>Willingness to tap a mate's mystery match</span><b>Immediate</b></div>
+<p class="cap">Trust-o-meter</p>
+<div class="meter" role="img" aria-label="Trust-o-meter reading: needs work"><i></i></div>
+<p class="verdict" style="color:#c42d18;font-weight:800">Reading: needs work.</p>
+<p class="verdict">If this had been a real dodgy link from a hacked mate, opening it this fast is how group chats get cleaned out. We're not roasting you. We're just… noting it.</p>
+</div>
+</div></section>
+<style>
+.quiz{background:var(--sun);color:#2a1210}#msg{background:#fff;border-radius:20px 20px 20px 4px;padding:18px 20px;font-size:18px;margin:0 0 16px;overflow-wrap:anywhere}#msg b{display:block;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.quiz button{background:#6b1d12;color:#fff}#fb{min-height:84px;margin:16px 0 0}
+</style>
+<section class="quiz"><div>
+<h2>Your resit: scam or legit?</h2><p id="n" aria-live="polite"></p><div id="msg"></div><div class="row" id="btns"></div><div id="fb" aria-live="polite"></div>
+</div></section>
+<style>.why dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0}.why dl div{background:var(--card);border-radius:18px;padding:18px 20px}dt{font-weight:800;font-size:19px;color:var(--hot)}dd{margin:4px 0 0}</style>
+<section class="why"><div>
+<h2>Why it worked on you</h2>
+<dl><div><dt>It hit a nerve</dt><dd>Curiosity, FOMO and a cheeky “match” make people tap before they think. The stronger the feeling, the slower you should go.</dd></div>
+<div><dt>It was vague</dt><dd>“You've got a match” gives no details, so the only way to find out is to click. That's the bait.</dd></div>
+<div><dt>You may have trusted the sender</dt><dd>Accounts get hacked and numbers get faked. A mate's name in the chat doesn't prove who wrote it.</dd></div>
+<div><dt>The link told you nothing</dt><dd>If you can't tell where a link goes, open the app or type the address yourself. Masked “See it here” links hide the real destination.</dd></div></dl>
+</div></section>
+<style>.do{background:var(--deep);color:#fff}.do li{margin-bottom:12px}.do ol{padding-left:24px}.do a{color:var(--sun);font-weight:800}footer{background:var(--deep);color:#fff;padding-top:0;text-align:center}</style>
+<section class="do"><div>
+<h2>If you ever click a real one</h2>
+<ol><li><b>Stop.</b> Close the page. Don't type, download or approve anything.</li>
+<li><b>Entered a password?</b> Change it from the real site or app, and anywhere else you used it. Turn on two-step login.</li>
+<li><b>Gave card or bank details?</b> Call your bank now, using the number on your card.</li>
+<li><b>Shared ID or personal details?</b> Contact <a href="https://www.idcare.org">IDCARE</a> on 1800 595 160.</li>
+<li><b>Report it.</b> Send scams to <a href="https://www.scamwatch.gov.au">Scamwatch</a>. If you lost money or information, use <a href="https://www.cyber.gov.au">ReportCyber</a> too.</li></ol>
+<p>Then tell your mates. Nobody should feel silly about it, and it might stop the next person in the group chat.</p>
+</div></section>
+<footer>A joke page from a mate. FlameCheck is fictional. It asks for no personal details.</footer>
+</div>
+<script>
+/*
+ * Instant email click alerts (optional).
+ *
+ * Leave ALERT_ENDPOINT as "" to keep the page silent — no request is sent.
+ * To get an email when a mate opens this page, paste an opaque form endpoint
+ * from FormSubmit.co or Formspree. Keep your real email address out of this
+ * public repo: both services give you a token/id URL after you sign up.
+ *
+ *   FormSubmit:  https://formsubmit.co/ajax/<your-token>
+ *   Formspree:   https://formspree.io/f/<your-id>
+ *
+ * The page POSTs only { name, page, clickedAt }. It does not collect IP
+ * addresses, user agents, cookies, or any other visitor personal data.
+ * If the endpoint is empty, blocked, or offline, the failure is ignored.
+ */
+const ALERT_ENDPOINT = "";
+
+{
+const _P=new URLSearchParams(location.search),_N=(_P.get('name')||'').trim().slice(0,40);
+const label=_N;
+if(_N){const _h=document.getElementById('h1');if(_h)_h.textContent='You clicked the link, '+_N+'.';
+ const _s=document.getElementById('subj'),_r=document.getElementById('subjrow');if(_s&&_r){_s.textContent=_N;_r.style.display=''}}
+
+function pingAlert(){
+ if(!ALERT_ENDPOINT)return;
+ try{
+  fetch(ALERT_ENDPOINT,{
+   method:'POST',
+   keepalive:true,
+   headers:{'Accept':'application/json','Content-Type':'application/json'},
+   body:JSON.stringify({name:label||'Someone',page:'FlameCheck',clickedAt:new Date().toISOString()})
+  }).catch(()=>{});
+ }catch(_){}
+}
+pingAlert();
+
+function reveal(){
+ const loading=document.getElementById('loading'),box=document.getElementById('reveal'),after=document.getElementById('after');
+ if(loading)loading.hidden=true;
+ if(box)box.hidden=false;
+ if(after)after.hidden=false;
+}
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)reveal();else setTimeout(reveal,1000);
+
+const Q=[
+["Unknown number","Hey mate, dropped my phone in the sink. This is my new number. Can you shout a bill for me today?",1,"Classic impersonation. Call the old number before you do anything."],
+["Toll road","Your toll is overdue. Pay $6.40 today to avoid a $180 fine: toll-pay-now.example",1,"A small amount, a big threat and a link. Check your toll account in its own app."],
+["Your bank","Your statement is ready. Log in to the app as usual to view it.",0,"No link, no rush and no request for details. Opening the app yourself is the safe way in."],
+["“Bank fraud team”, by phone","We've spotted fraud. Read me the code we just sent you so we can block it.",1,"Never read out a login code. Hang up and call the number on your card."],
+["Your mate","You free for a beer Friday arvo?",0,"Legit. Also a public service."]];
+let s={i:0,k:0,a:null};const $=i=>document.getElementById(i);
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('btns').append(b)}
+function draw(){$('btns').replaceChildren();$('fb').textContent='';const m=$('msg');
+ if(s.i>=Q.length){const t=s.k===5?'Certified un-phishable. For now.':s.k>=3?'A pass. Your group-chat privileges are restored.':'Please hand your phone to a responsible mate.';
+  $('n').textContent='Final result';m.textContent=`${s.k} out of 5. ${t}`;
+  btn('Copy my result',async()=>{const x=`I got ${s.k}/5 on your FlameCheck phishing test. ${t} You're buying the next round.`;try{await navigator.clipboard.writeText(x);$('fb').textContent='Copied. Send it to the culprit.'}catch{$('fb').textContent=x}});
+  btn('Try again',()=>{s={i:0,k:0,a:null};draw()});return}
+ const q=Q[s.i],b=document.createElement('b');b.textContent=q[0];m.replaceChildren(b,q[1]);$('n').textContent=`Message ${s.i+1} of 5`;
+ if(s.a===null){btn('Scam',()=>pick(1));btn('Legit',()=>pick(0))}
+ else{$('fb').textContent=(s.a===q[2]?'Correct. ':'Not quite. ')+q[3];btn(s.i<4?'Next message':'See my result',()=>{s.i++;s.a=null;draw()})}}
+function pick(v){s.a=v;if(v===Q[s.i][2])s.k++;draw()}
+draw();
+}
+</script></body></html>

@@ -2,7 +2,8 @@
 <html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bait Shop</title>
-<meta name="claude:search" content="A sender console for a friendly phishing prank. Pick a tone, shuffle to get a randomised message with your link baked in, then copy it or open WhatsApp to send it to your own partner from your own phone. The partner lands on a cyber security education page. Bright sea-and-sun look. Also called a prank message generator.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23ffd84d'/></svg>">
+<meta name="description" content="A sender console for a friendly phishing prank. Pick Partner or Friends, shuffle a randomised message with your link baked in, then copy it, copy a masked email hyperlink, or open WhatsApp or email to send it from your own phone. The recipient lands on a cyber security education page.">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0b7f94,#06303a);--ink:#fff;--card:light-dark(#ffffff,#0e2730);--cardink:light-dark(#0b2a35,#e8f6f8);--sun:#ffd84d;--line:light-dark(#cfe9ec,#214751)}
@@ -15,12 +16,15 @@ h1{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(34
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .seg button{flex:1 1 60px;min-height:44px;border:0;border-radius:12px;font:800 13px Nunito,sans-serif;cursor:pointer;background:#ffffff33;color:#fff;padding:4px 6px}
 .seg button[aria-pressed=true]{background:var(--sun);color:#0b2a35}
+.modes{margin-bottom:12px}
+.modes button{flex:1 1 140px;min-height:48px;font-size:15px}
 .card{background:var(--card);color:var(--cardink);border-radius:20px;padding:20px}
 .msg{font-size:19px;line-height:1.5;min-height:92px;overflow-wrap:anywhere}.msg a{color:inherit;font-weight:800}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.row button,.row a{flex:1 1 130px;min-height:50px;display:flex;align-items:center;justify-content:center;border:0;border-radius:14px;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.row button,.row a{flex:1 1 130px;min-height:50px;display:flex;align-items:center;justify-content:center;border:0;border-radius:14px;padding:10px 12px;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
 .shuffle{background:#063b4c;color:#fff}.copy{background:var(--sun);color:#0b2a35}.wa{background:#25d366;color:#07351b}
-#done{min-height:22px;margin-top:10px;font-weight:700;color:#07351b}
+.row button.mask{background:light-dark(#0b2a35,#1d5a6b);color:#fff;border:2px solid light-dark(#0b2a35,#7ec8d4)}.row a.mail{background:#fff;color:#0b2a35;border:2px solid #0b2a35}
+#done{min-height:22px;margin-top:10px;font-weight:700;color:light-dark(#07351b,#9be7b0)}
 label{display:block;font-weight:800;font-size:14px;margin:22px 0 6px}
 input{width:100%;min-height:48px;padding:10px 14px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--cardink)}
 .note{font-size:14px;opacity:.95;margin-top:22px}
@@ -33,14 +37,19 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 </style></head><body>
 <main>
 <h1>The Bait Shop</h1>
-<p class="sub">Pick a tone, shuffle, send it to your partner from your own phone.</p>
+<p class="sub" id="sub">Pick a tone, shuffle, send it to your partner from your own phone.</p>
+<div class="seg modes" id="modes" role="group" aria-label="Who you are sending to"></div>
 <div class="seg" id="seg"></div>
 <div class="card">
 <div class="msg" id="msg"></div>
 <div class="row">
-<button class="shuffle" id="shuffle">Shuffle</button>
-<button class="copy" id="copy">Copy</button>
+<button class="shuffle" id="shuffle" type="button">Shuffle</button>
+<button class="copy" id="copy" type="button">Copy</button>
 <a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<div class="row">
+<button class="mask" id="mask" type="button">Copy masked link (HTML)</button>
+<a class="mail" id="mail">Open in Email</a>
 </div>
 <div id="done" aria-live="polite"></div>
 <label for="name">Their name (optional)</label>
@@ -51,16 +60,16 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <details>
 <summary>House rules (worth a read)</summary>
 <ul>
-<li>Send it to <b>your own partner, from your own phone</b>. That's the whole gag — don't aim it at anyone else.</li>
-<li>Whatever they tap, they land on a page that reveals the joke and teaches them to spot scams. Nothing is collected.</li>
-<li>Keep it light. Skip the <b>Tinder</b> and <b>Spicy</b> lines if the cheating angle is a sore spot — <b>Parcel</b> and <b>Mild</b> are the gentle ones.</li>
+<li>Send it to <b>your own partner or a mate, from your own phone</b>. That's the whole gag — don't aim it at strangers.</li>
+<li>Whatever they tap, they land on a page that reveals the joke and teaches them to spot scams. Nothing is collected unless you later turn on optional click alerts.</li>
+<li>Keep it light. Skip the <b>Tinder</b> and <b>Spicy</b> lines if the cheating angle is a sore spot — <b>Parcel</b> and <b>Mild</b> are the gentle ones. For mates, use the <b>Friends / FlameCheck</b> openers: a fictional app, no real dating brand.</li>
 <li>If they panic before they click, just tell them straight away it's a prank.</li>
 </ul>
 </details>
-<p class="note">Set your education page to “anyone with the link”, then paste its address above. Copy picks up the current message; WhatsApp opens with it ready to send.</p>
+<p class="note">Set your education page to “anyone with the link”, then paste its address above. Copy picks up the current message; WhatsApp and email open with it ready to send. <b>Copy masked link (HTML)</b> puts a “See it here” hyperlink on the clipboard so Gmail or Outlook can hide the raw GitHub URL.</p>
 </main>
 <script>{
-const M={
+const PARTNER={
  tinder:["Hey… I saw these Tinder screenshots of {name} and didn't know whether to send them. Look for yourself:",
          "Not sure how to say this, but someone showed me Tinder screenshots of {name}. See for yourself:",
          "Umm, why is {name} turning up on Tinder?? screenshots here:"],
@@ -80,23 +89,81 @@ const M={
          "Linkt: unpaid toll of $6.40. Avoid a $188 fine, pay now:",
          "Your delivery couldn't be completed. Reschedule here:",
          "myGov: action required on your account. Verify now:"]};
-const TONES=[["tinder","Tinder"],["spicy","Spicy"],["mild","Mild"],["deadpan","Deadpan"],["parcel","Parcel"]];
-const DEF="https://davidshuvalov.github.io/cybersecurity/";
-let s={tone:"tinder",i:0,link:DEF,name:""};
+const FRIENDS={
+ match:["Oi, FlameCheck just pinged a profile match with your name on it. Have a look:",
+        "Someone made you a FlameCheck card as a joke. The match is here:",
+        "Mate, FlameCheck says you've got a 99% match. See the card:",
+        "Your FlameCheck compatibility score just dropped. Details:"],
+ mate:["Oi {name}, you need to see this:",
+       "Ummm you might want to look at this:",
+       "Not sure if this is real but you should see it:",
+       "Is this you in this FlameCheck thing??"],
+ deadpan:["No thoughts. Just this FlameCheck match:",
+          "You have to see this right now:",
+          "Drop everything and open this:",
+          "No words. Just open it:"],
+ cheeky:["FlameCheck just matched you with your own group chat energy. See the card:",
+         "A mate put you on FlameCheck. The profile match is here:",
+         "Your FlameCheck match just came through. Have a look:",
+         "Someone reckons FlameCheck paired you with your doppelgänger. See it:"]};
+const PARTNER_TONES=[["tinder","Tinder"],["spicy","Spicy"],["mild","Mild"],["deadpan","Deadpan"],["parcel","Parcel"]];
+const FRIEND_TONES=[["match","Match"],["mate","Mate"],["deadpan","Deadpan"],["cheeky","Cheeky"]];
+const DEF_PARTNER="https://davidshuvalov.github.io/cybersecurity/";
+const DEF_FRIENDS="https://davidshuvalov.github.io/cybersecurity/flamecheck.html";
+let s={mode:"partner",tone:"tinder",i:0,link:DEF_PARTNER,name:""};
 const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=()=>(s.name||'').trim();
-function line(){return M[s.tone][s.i%M[s.tone].length].replace(/\{name\}/g,nm()||'them')}
+const bank=()=>s.mode==='friends'?FRIENDS:PARTNER;
+const tones=()=>s.mode==='friends'?FRIEND_TONES:PARTNER_TONES;
+const defLink=()=>s.mode==='friends'?DEF_FRIENDS:DEF_PARTNER;
+function line(){const M=bank();return M[s.tone][s.i%M[s.tone].length].replace(/\{name\}/g,nm()||(s.mode==='friends'?'mate':'them'))}
 function linkOut(){return s.link+(nm()?(s.link.includes('?')?'&':'?')+'name='+encodeURIComponent(nm()):'')}
 function text(){return line()+" "+linkOut()}
-function paint(){const L=linkOut();$('msg').innerHTML=esc(line())+' <a href="'+esc(L)+'" target="_blank" rel="noopener">'+esc(L)+'</a>';$('wa').href="https://wa.me/?text="+encodeURIComponent(text())}
-function draw(){
- $('seg').replaceChildren(...TONES.map(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',s.tone===k);b.onclick=()=>{s.tone=k;s.i=Math.floor(Math.random()*M[k].length);$('done').textContent='';snap();draw()};return b}));
- paint();if($('link').value!==s.link)$('link').value=s.link;if($('name').value!==s.name)$('name').value=s.name;
+function maskedHtml(){return '<p>'+esc(line())+' <a href="'+esc(linkOut())+'">See it here</a></p>'}
+function maskedPlain(){return line()+' See it here: '+linkOut()}
+function paint(){const L=linkOut();$('msg').innerHTML=esc(line())+' <a href="'+esc(L)+'" target="_blank" rel="noopener">'+esc(L)+'</a>';
+ $('wa').href="https://wa.me/?text="+encodeURIComponent(text());
+ $('mail').href="mailto:?subject="+encodeURIComponent(s.mode==='friends'?'FlameCheck match':'You need to see this')+"&body="+encodeURIComponent(text())}
+function paintModes(){
+ $('modes').replaceChildren(...[['partner','Partner'],['friends','Friends / FlameCheck']].map(([k,label])=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',s.mode===k);
+  b.onclick=()=>{if(s.mode===k)return;s.mode=k;s.tone=tones()[0][0];s.i=0;s.link=defLink();$('done').textContent='';
+   $('sub').textContent=k==='friends'?'Pick a mate-friendly opener, shuffle, send it from your own phone.':'Pick a tone, shuffle, send it to your partner from your own phone.';
+   $('name').placeholder=k==='friends'?'e.g. Alex':'e.g. Sarah';snap();draw()};
+  return b}));
 }
-$('shuffle').onclick=()=>{const n=M[s.tone].length;s.i=(s.i+1+Math.floor(Math.random()*(n-1)))%n;$('done').textContent='';snap();draw()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('done').textContent='Copied — now paste it to your partner.'}catch{$('done').textContent='Select the message above and copy it.'}};
-$('link').addEventListener('input',e=>{s.link=e.target.value||DEF;snap();paint()});
+function draw(){
+ paintModes();
+ $('seg').replaceChildren(...tones().map(([k,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',s.tone===k);b.onclick=()=>{s.tone=k;s.i=Math.floor(Math.random()*bank()[k].length);$('done').textContent='';snap();draw()};return b}));
+ paint();if($('link').value!==s.link)$('link').value=s.link;if($('name').value!==s.name)$('name').value=s.name;
+ $('sub').textContent=s.mode==='friends'?'Pick a mate-friendly opener, shuffle, send it from your own phone.':'Pick a tone, shuffle, send it to your partner from your own phone.';
+}
+$('shuffle').onclick=()=>{const n=bank()[s.tone].length;s.i=(s.i+1+Math.floor(Math.random()*(n-1)))%n;$('done').textContent='';snap();draw()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('done').textContent=s.mode==='friends'?'Copied — now paste it to your mate.':'Copied — now paste it to your partner.'}catch{$('done').textContent='Select the message above and copy it.'}};
+$('mask').onclick=async()=>{
+ const html=maskedHtml(),plain=maskedPlain();
+ try{
+  if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+   await navigator.clipboard.write([new ClipboardItem({
+    'text/html':new Blob([html],{type:'text/html'}),
+    'text/plain':new Blob([plain],{type:'text/plain'})
+   })]);
+  }else{
+   await navigator.clipboard.writeText(plain);
+  }
+  $('done').textContent='Masked link copied — paste it into Gmail or Outlook.';
+ }catch{
+  try{await navigator.clipboard.writeText(plain);$('done').textContent='Copied a plain-text fallback. Paste it into your email.'}
+  catch{$('done').textContent='Select the message above and copy it.'}
+ }
+};
+$('link').addEventListener('input',e=>{s.link=e.target.value||defLink();snap();paint()});
 $('name').addEventListener('input',e=>{s.name=e.target.value;snap();paint()});
 const h=window.claude?.hot,snap=()=>h?.snapshot?.(()=>s);
-const go=d=>{if(d&&d.tone&&M[d.tone])s=d;draw()};h?.ready?h.ready(go):go(h?.data);
+const go=d=>{
+ if(d&&d.mode&&(d.mode==='partner'||d.mode==='friends'))s=d;
+ else if(d&&d.tone&&PARTNER[d.tone])s={mode:'partner',tone:d.tone,i:d.i||0,link:d.link||DEF_PARTNER,name:d.name||''};
+ if(!bank()[s.tone]){s.tone=tones()[0][0];s.i=0}
+ draw()};
+h?.ready?h.ready(go):go(h?.data);
 }</script></body></html>
