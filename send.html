@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bait Shop</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23ffd84d'/></svg>">
-<meta name="description" content="A sender console for a friendly phishing prank. Opens in Friends / FlameCheck by default, with Partner still available. Optionally add names, set the masked hyperlink text, shuffle a randomised message with your link baked in, then copy it, copy a masked email hyperlink, or open WhatsApp or email to send it from your own phone. The recipient lands on a cyber security education page.">
+<meta name="description" content="A sender console for a friendly phishing prank. Opens in FlameCheck (Cheating) by default, with Gossip / Betrayal and Partner still available. Optionally add names, set the masked hyperlink text, shuffle a randomised message with your link baked in, then copy it, copy a masked email hyperlink, or open WhatsApp or email to send it from your own phone. The recipient lands on a cyber security education page.">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0b7f94,#06303a);--ink:#fff;--card:light-dark(#ffffff,#0e2730);--cardink:light-dark(#0b2a35,#e8f6f8);--sun:#ffd84d;--line:light-dark(#cfe9ec,#214751)}
@@ -17,8 +17,9 @@ h1{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(34
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .seg button{flex:1 1 60px;min-height:44px;border:0;border-radius:12px;font:800 13px Nunito,sans-serif;cursor:pointer;background:#ffffff33;color:#fff;padding:4px 6px}
 .seg button[aria-pressed=true]{background:var(--sun);color:#0b2a35}
-.modes{margin-bottom:12px}
-.modes button{flex:1 1 140px;min-height:48px;font-size:15px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.modes button{flex:none;min-height:48px;font-size:15px}
+.modes button.partner{grid-column:1 / -1}
 .card{background:var(--card);color:var(--cardink);border-radius:20px;padding:20px}
 .msg{font-size:19px;line-height:1.5;min-height:92px;overflow-wrap:anywhere}.msg a{color:inherit;font-weight:800}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -57,6 +58,8 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <input id="name" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Sarah">
 <label for="partner" id="partner-label">Their partner's name (optional)</label>
 <input id="partner" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Tom">
+<label for="about" id="about-label" hidden>Who was 'talking' (optional)</label>
+<input id="about" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Jess" hidden>
 <label for="linkText">Masked link text</label>
 <input id="linkText" type="text" autocomplete="off" maxlength="80" value="See it here" placeholder="e.g. View FlameCheck profile">
 <label for="link">Where the link points</label>
@@ -67,7 +70,7 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <ul>
 <li>Send it to <b>your own partner or a mate, from your own phone</b>. That's the whole gag — don't aim it at strangers.</li>
 <li>Whatever they tap, they land on a page that reveals the joke and teaches them to spot scams. Nothing is collected unless you later turn on optional click alerts.</li>
-<li>Keep it light. Skip the <b>Tinder</b> and <b>Spicy</b> lines if the cheating angle is a sore spot — <b>Parcel</b> and <b>Mild</b> are the gentle ones. For mates and their partners, use the <b>Friends / FlameCheck</b> openers: a fictional app, no real dating brand. Add <b>Their partner's name</b> if you want the link to roast them for checking up on Tom, Sarah, or whoever.</li>
+<li>Keep it light. Skip the <b>Tinder</b> and <b>Spicy</b> lines if the cheating angle is a sore spot — <b>Parcel</b> and <b>Mild</b> are the gentle ones. For mates and their partners, use the <b>FlameCheck (Cheating)</b> openers: a fictional app, no real dating brand. Add <b>Their partner's name</b> if you want the link to roast them for checking up on Tom, Sarah, or whoever. For the gossip gag, use <b>Gossip / Betrayal</b>: a fictional tea card, no real messaging app. Add <b>Who was 'talking'</b> if you want the link to name Jess, or whoever.</li>
 <li>If they panic before they click, just tell them straight away it's a prank.</li>
 </ul>
 </details>
@@ -111,49 +114,73 @@ const FRIENDS={
          "A mate put {partner} on FlameCheck. The profile match is here:",
          "{partner}'s FlameCheck match just came through. Have a look:",
          "Someone reckons FlameCheck paired {partner} with a doppelgänger. See it:"]};
+const GOSSIP={
+ tea:["Not sure if I should send this, but {about} was saying some wild stuff about you. Look:",
+      "The tea is piping hot: {about} was talking about you. Spill is here:",
+      "I wasn't going to pour this, then I heard what {about} said. Look:",
+      "Fresh tea, {name}: {about} had opinions. See the receipt:"],
+ screenshots:["Did you see these screenshots of {about} talking about you??",
+              "Someone leaked screenshots of {about} going off about you. Look:",
+              "These screenshots of {about} just landed in my phone. See for yourself:",
+              "I hate forwarding this, but the screenshots of {about} are here:"],
+ casual:["I hate drama, {name}, but you should probably see what {about} said about you:",
+         "Wait — did you and {about} fall out? Someone just sent me this:",
+         "Hey {name}, not trying to start anything, but {about} came up. Look:",
+         "Just checking you're okay — someone mentioned {about} talking about you:"],
+ deadpan:["No thoughts. Just what {about} said:",
+          "You have to see this right now:",
+          "Drop everything and open this:",
+          "No words. Just open it:"]};
 const PARTNER_TONES=[["tinder","Tinder"],["spicy","Spicy"],["mild","Mild"],["deadpan","Deadpan"],["parcel","Parcel"]];
 const FRIEND_TONES=[["match","Match"],["mate","Mate"],["deadpan","Deadpan"],["cheeky","Cheeky"]];
+const GOSSIP_TONES=[["tea","Tea"],["screenshots","Screenshots"],["casual","Casual"],["deadpan","Deadpan"]];
 const DEF_PARTNER="https://davidshuvalov.github.io/cybersecurity/";
 const DEF_FRIENDS="https://davidshuvalov.github.io/cybersecurity/flamecheck.html";
+const DEF_GOSSIP="https://davidshuvalov.github.io/cybersecurity/screenshots.html";
 const DEF_LINK_TEXT="See it here";
-let s={mode:"friends",tone:"match",i:0,link:DEF_FRIENDS,name:"",partner:"",linkText:DEF_LINK_TEXT};
+let s={mode:"friends",tone:"match",i:0,link:DEF_FRIENDS,name:"",partner:"",about:"",linkText:DEF_LINK_TEXT};
 const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=()=>(s.name||'').trim().slice(0,40);
 const pn=()=>(s.partner||'').trim().slice(0,40);
+const ab=()=>(s.about||'').trim().slice(0,40);
 const linkText=()=>(s.linkText||'').trim().slice(0,80)||DEF_LINK_TEXT;
-const bank=()=>s.mode==='friends'?FRIENDS:PARTNER;
-const tones=()=>s.mode==='friends'?FRIEND_TONES:PARTNER_TONES;
-const defLink=()=>s.mode==='friends'?DEF_FRIENDS:DEF_PARTNER;
-function line(){const M=bank();return M[s.tone][s.i%M[s.tone].length].replace(/\{name\}/g,nm()||(s.mode==='friends'?'mate':'them')).replace(/\{partner\}/g,pn()||'your partner')}
-function linkOut(){const q=[];if(nm())q.push('name='+encodeURIComponent(nm()));if(s.mode==='friends'&&pn())q.push('partner='+encodeURIComponent(pn()));if(!q.length)return s.link;return s.link+(s.link.includes('?')?'&':'?')+q.join('&')}
+const bank=()=>s.mode==='gossip'?GOSSIP:s.mode==='friends'?FRIENDS:PARTNER;
+const tones=()=>s.mode==='gossip'?GOSSIP_TONES:s.mode==='friends'?FRIEND_TONES:PARTNER_TONES;
+const defLink=()=>s.mode==='gossip'?DEF_GOSSIP:s.mode==='friends'?DEF_FRIENDS:DEF_PARTNER;
+const subCopy=()=>s.mode==='gossip'?'Pick a cheeky opener, shuffle, send it to a mate from your own phone.':s.mode==='friends'?'Pick a cheeky opener, shuffle, send it to a mate or their partner from your own phone.':'Pick a tone, shuffle, send it to your partner from your own phone.';
+function line(){const M=bank();return M[s.tone][s.i%M[s.tone].length].replace(/\{name\}/g,nm()||(s.mode==='partner'?'them':'mate')).replace(/\{partner\}/g,pn()||'your partner').replace(/\{about\}/g,ab()||'your friend')}
+function linkOut(){const q=[];if(nm())q.push('name='+encodeURIComponent(nm()));if(s.mode==='friends'&&pn())q.push('partner='+encodeURIComponent(pn()));if(s.mode==='gossip'&&ab())q.push('about='+encodeURIComponent(ab()));if(!q.length)return s.link;return s.link+(s.link.includes('?')?'&':'?')+q.join('&')}
 function text(){return line()+" "+linkOut()}
 function maskedHtml(){return '<p>'+esc(line())+' <a href="'+esc(linkOut())+'">'+esc(linkText())+'</a></p>'}
 function maskedPlain(){return line()+' '+linkText()+': '+linkOut()}
 function paint(){const L=linkOut();$('msg').innerHTML=esc(line())+' <a href="'+esc(L)+'" target="_blank" rel="noopener">'+esc(linkText())+'</a>';
  $('wa').href="https://wa.me/?text="+encodeURIComponent(text());
- $('mail').href="mailto:?subject="+encodeURIComponent(s.mode==='friends'?'FlameCheck match':'You need to see this')+"&body="+encodeURIComponent(text())}
-function paintPartnerField(){
- const on=s.mode==='friends';
- $('partner-label').hidden=!on;$('partner').hidden=!on;
+ $('mail').href="mailto:?subject="+encodeURIComponent(s.mode==='friends'?'FlameCheck match':s.mode==='gossip'?'You need to see this':'You need to see this')+"&body="+encodeURIComponent(text())}
+function paintExtraFields(){
+ const friends=s.mode==='friends',gossip=s.mode==='gossip';
+ $('partner-label').hidden=!friends;$('partner').hidden=!friends;
+ $('about-label').hidden=!gossip;$('about').hidden=!gossip;
  if($('partner').value!==(s.partner||''))$('partner').value=s.partner||'';
+ if($('about').value!==(s.about||''))$('about').value=s.about||'';
 }
 function paintModes(){
- $('modes').replaceChildren(...[['friends','Friends / FlameCheck'],['partner','Partner']].map(([k,label])=>{
+ $('modes').replaceChildren(...[['friends','FlameCheck (Cheating)'],['gossip','Gossip / Betrayal'],['partner','Partner']].map(([k,label])=>{
   const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',s.mode===k);
+  if(k==='partner')b.className='partner';
   b.onclick=()=>{if(s.mode===k)return;s.mode=k;s.tone=tones()[0][0];s.i=0;s.link=defLink();$('done').textContent='';
-   $('sub').textContent=k==='friends'?'Pick a cheeky opener, shuffle, send it to a mate or their partner from your own phone.':'Pick a tone, shuffle, send it to your partner from your own phone.';
-   $('name').placeholder=k==='friends'?'e.g. Sarah':'e.g. Sarah';snap();draw()};
+   $('sub').textContent=subCopy();
+   $('name').placeholder='e.g. Sarah';snap();draw()};
   return b}));
 }
 function draw(){
  paintModes();
- paintPartnerField();
+ paintExtraFields();
  $('seg').replaceChildren(...tones().map(([k,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',s.tone===k);b.onclick=()=>{s.tone=k;s.i=Math.floor(Math.random()*bank()[k].length);$('done').textContent='';snap();draw()};return b}));
  paint();if($('link').value!==s.link)$('link').value=s.link;if($('name').value!==s.name)$('name').value=s.name;if($('linkText').value!==(s.linkText||''))$('linkText').value=s.linkText||'';
- $('sub').textContent=s.mode==='friends'?'Pick a cheeky opener, shuffle, send it to a mate or their partner from your own phone.':'Pick a tone, shuffle, send it to your partner from your own phone.';
+ $('sub').textContent=subCopy();
 }
 $('shuffle').onclick=()=>{const n=bank()[s.tone].length;s.i=(s.i+1+Math.floor(Math.random()*(n-1)))%n;$('done').textContent='';snap();draw()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('done').textContent=s.mode==='friends'?'Copied — now paste it to your mate or their partner.':'Copied — now paste it to your partner.'}catch{$('done').textContent='Select the message above and copy it.'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('done').textContent=s.mode==='partner'?'Copied — now paste it to your partner.':'Copied — now paste it to your mate.'}catch{$('done').textContent='Select the message above and copy it.'}};
 $('mask').onclick=async()=>{
  const html=maskedHtml(),plain=maskedPlain();
  try{
@@ -174,12 +201,14 @@ $('mask').onclick=async()=>{
 $('link').addEventListener('input',e=>{s.link=e.target.value||defLink();snap();paint()});
 $('name').addEventListener('input',e=>{s.name=e.target.value;snap();paint()});
 $('partner').addEventListener('input',e=>{s.partner=e.target.value;snap();paint()});
+$('about').addEventListener('input',e=>{s.about=e.target.value;snap();paint()});
 $('linkText').addEventListener('input',e=>{s.linkText=e.target.value;snap();paint()});
 const h=window.claude?.hot,snap=()=>h?.snapshot?.(()=>s);
 const go=d=>{
- if(d&&d.mode&&(d.mode==='partner'||d.mode==='friends'))s=d;
- else if(d&&d.tone&&PARTNER[d.tone])s={mode:'partner',tone:d.tone,i:d.i||0,link:d.link||DEF_PARTNER,name:d.name||'',partner:d.partner||'',linkText:d.linkText||DEF_LINK_TEXT};
+ if(d&&d.mode&&(d.mode==='partner'||d.mode==='friends'||d.mode==='gossip'))s=d;
+ else if(d&&d.tone&&PARTNER[d.tone])s={mode:'partner',tone:d.tone,i:d.i||0,link:d.link||DEF_PARTNER,name:d.name||'',partner:d.partner||'',about:d.about||'',linkText:d.linkText||DEF_LINK_TEXT};
  if(s.partner==null)s.partner='';
+ if(s.about==null)s.about='';
  if(s.linkText==null)s.linkText=DEF_LINK_TEXT;
  if(!bank()[s.tone]){s.tone=tones()[0][0];s.i=0}
  draw()};
