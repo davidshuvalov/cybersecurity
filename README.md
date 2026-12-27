@@ -11,12 +11,15 @@ phishing scams (Australian contacts).
   after clicking a real phishing link.
 - **`flamecheck.html`** — the friend version. A clearly fictional parody dating
   app called **FlameCheck** (no real brand, no login fields, no personal-data
-  collection). Supports `?name=Alex`. After a short "Loading match…" beat it
-  reveals the prank, then runs the same style of quiz with mate-friendly copy.
+  collection). Supports `?name=Alex` for the clicker and optional
+  `?partner=Sam` for their spouse or partner (falls back to “your partner”).
+  After a short "Loading match…" beat it reveals the prank and teases how fast
+  they clicked, then runs the same style of quiz with mate-friendly copy.
 - **`send.html`** — the sender console ("The Bait Shop"). Toggle **Partner** vs
   **Friends / FlameCheck**, pick a tone, shuffle for a randomised opener with the
   link baked in, then copy it, copy a masked HTML hyperlink for Gmail or Outlook,
-  or open WhatsApp / email to send it **from your own phone**.
+  or open WhatsApp / email to send it **from your own phone**. In Friends mode,
+  **Their partner's name** bakes `?partner=` into the FlameCheck link.
 
 Live (once GitHub Pages is on):
 
@@ -55,12 +58,13 @@ stores your email address. You paste an **opaque endpoint URL** instead.
 When the endpoint is set, the page sends one silent `POST` with only:
 
 ```json
-{ "name": "Alex", "page": "FlameCheck", "clickedAt": "2026-12-27T00:00:00.000Z" }
+{ "name": "Alex", "partner": "Sam", "page": "FlameCheck", "clickedAt": "2026-12-27T00:00:00.000Z" }
 ```
 
-If no `?name=` is present, `name` is `"Someone"`. The page does not collect IP
-addresses, user agents, cookies, or any other visitor personal data. An empty,
-blocked, or offline endpoint fails silently.
+If no `?name=` is present, `name` is `"Someone"`. `partner` is included only
+when `?partner=` is present. The page does not collect IP addresses, user
+agents, cookies, or any other visitor personal data. An empty, blocked, or
+offline endpoint fails silently.
 
 FormSubmit sends a one-time activation email the first time the endpoint is
 used; click that link so later alerts arrive.
