@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bait Shop</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23ffd84d'/></svg>">
-<meta name="description" content="A sender console for a friendly phishing prank. Pick Partner or Friends, optionally add a partner's name for FlameCheck, shuffle a randomised message with your link baked in, then copy it, copy a masked email hyperlink, or open WhatsApp or email to send it from your own phone. The recipient lands on a cyber security education page.">
+<meta name="description" content="A sender console for a friendly phishing prank. Opens in Friends / FlameCheck by default, with Partner still available. Optionally add names, set the masked hyperlink text, shuffle a randomised message with your link baked in, then copy it, copy a masked email hyperlink, or open WhatsApp or email to send it from your own phone. The recipient lands on a cyber security education page.">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0b7f94,#06303a);--ink:#fff;--card:light-dark(#ffffff,#0e2730);--cardink:light-dark(#0b2a35,#e8f6f8);--sun:#ffd84d;--line:light-dark(#cfe9ec,#214751)}
@@ -37,7 +37,7 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 </style></head><body>
 <main>
 <h1>The Bait Shop</h1>
-<p class="sub" id="sub">Pick a tone, shuffle, send it to your partner from your own phone.</p>
+<p class="sub" id="sub">Pick a cheeky opener, shuffle, send it to a mate or their partner from your own phone.</p>
 <div class="seg modes" id="modes" role="group" aria-label="Who you are sending to"></div>
 <div class="seg" id="seg"></div>
 <div class="card">
@@ -54,8 +54,10 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <div id="done" aria-live="polite"></div>
 <label for="name">Their name (optional)</label>
 <input id="name" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Sarah">
-<label for="partner" id="partner-label" hidden>Their partner's name (optional)</label>
-<input id="partner" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Tom" hidden>
+<label for="partner" id="partner-label">Their partner's name (optional)</label>
+<input id="partner" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Tom">
+<label for="linkText">Masked link text</label>
+<input id="linkText" type="text" autocomplete="off" maxlength="80" value="See it here" placeholder="e.g. View FlameCheck profile">
 <label for="link">Where the link points</label>
 <input id="link" type="url" inputmode="url" placeholder="https://...">
 </div>
@@ -68,7 +70,7 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <li>If they panic before they click, just tell them straight away it's a prank.</li>
 </ul>
 </details>
-<p class="note">Set your education page to “anyone with the link”, then paste its address above. Copy picks up the current message; WhatsApp and email open with it ready to send. <b>Copy masked link (HTML)</b> puts a “See it here” hyperlink on the clipboard so Gmail or Outlook can hide the raw GitHub URL.</p>
+<p class="note"><b>Copy</b> grabs the raw URL. <b>Copy masked link (HTML)</b> pastes your custom hyperlink text into Gmail or Outlook. WhatsApp and Email open ready to send.</p>
 </main>
 <script>{
 const PARTNER={
@@ -112,19 +114,21 @@ const PARTNER_TONES=[["tinder","Tinder"],["spicy","Spicy"],["mild","Mild"],["dea
 const FRIEND_TONES=[["match","Match"],["mate","Mate"],["deadpan","Deadpan"],["cheeky","Cheeky"]];
 const DEF_PARTNER="https://davidshuvalov.github.io/cybersecurity/";
 const DEF_FRIENDS="https://davidshuvalov.github.io/cybersecurity/flamecheck.html";
-let s={mode:"partner",tone:"tinder",i:0,link:DEF_PARTNER,name:"",partner:""};
+const DEF_LINK_TEXT="See it here";
+let s={mode:"friends",tone:"match",i:0,link:DEF_FRIENDS,name:"",partner:"",linkText:DEF_LINK_TEXT};
 const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=()=>(s.name||'').trim().slice(0,40);
 const pn=()=>(s.partner||'').trim().slice(0,40);
+const linkText=()=>(s.linkText||'').trim().slice(0,80)||DEF_LINK_TEXT;
 const bank=()=>s.mode==='friends'?FRIENDS:PARTNER;
 const tones=()=>s.mode==='friends'?FRIEND_TONES:PARTNER_TONES;
 const defLink=()=>s.mode==='friends'?DEF_FRIENDS:DEF_PARTNER;
 function line(){const M=bank();return M[s.tone][s.i%M[s.tone].length].replace(/\{name\}/g,nm()||(s.mode==='friends'?'mate':'them')).replace(/\{partner\}/g,pn()||'your partner')}
 function linkOut(){const q=[];if(nm())q.push('name='+encodeURIComponent(nm()));if(s.mode==='friends'&&pn())q.push('partner='+encodeURIComponent(pn()));if(!q.length)return s.link;return s.link+(s.link.includes('?')?'&':'?')+q.join('&')}
 function text(){return line()+" "+linkOut()}
-function maskedHtml(){return '<p>'+esc(line())+' <a href="'+esc(linkOut())+'">See it here</a></p>'}
-function maskedPlain(){return line()+' See it here: '+linkOut()}
-function paint(){const L=linkOut();$('msg').innerHTML=esc(line())+' <a href="'+esc(L)+'" target="_blank" rel="noopener">'+esc(L)+'</a>';
+function maskedHtml(){return '<p>'+esc(line())+' <a href="'+esc(linkOut())+'">'+esc(linkText())+'</a></p>'}
+function maskedPlain(){return line()+' '+linkText()+': '+linkOut()}
+function paint(){const L=linkOut();$('msg').innerHTML=esc(line())+' <a href="'+esc(L)+'" target="_blank" rel="noopener">'+esc(linkText())+'</a>';
  $('wa').href="https://wa.me/?text="+encodeURIComponent(text());
  $('mail').href="mailto:?subject="+encodeURIComponent(s.mode==='friends'?'FlameCheck match':'You need to see this')+"&body="+encodeURIComponent(text())}
 function paintPartnerField(){
@@ -133,7 +137,7 @@ function paintPartnerField(){
  if($('partner').value!==(s.partner||''))$('partner').value=s.partner||'';
 }
 function paintModes(){
- $('modes').replaceChildren(...[['partner','Partner'],['friends','Friends / FlameCheck']].map(([k,label])=>{
+ $('modes').replaceChildren(...[['friends','Friends / FlameCheck'],['partner','Partner']].map(([k,label])=>{
   const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',s.mode===k);
   b.onclick=()=>{if(s.mode===k)return;s.mode=k;s.tone=tones()[0][0];s.i=0;s.link=defLink();$('done').textContent='';
    $('sub').textContent=k==='friends'?'Pick a cheeky opener, shuffle, send it to a mate or their partner from your own phone.':'Pick a tone, shuffle, send it to your partner from your own phone.';
@@ -144,7 +148,7 @@ function draw(){
  paintModes();
  paintPartnerField();
  $('seg').replaceChildren(...tones().map(([k,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',s.tone===k);b.onclick=()=>{s.tone=k;s.i=Math.floor(Math.random()*bank()[k].length);$('done').textContent='';snap();draw()};return b}));
- paint();if($('link').value!==s.link)$('link').value=s.link;if($('name').value!==s.name)$('name').value=s.name;
+ paint();if($('link').value!==s.link)$('link').value=s.link;if($('name').value!==s.name)$('name').value=s.name;if($('linkText').value!==(s.linkText||''))$('linkText').value=s.linkText||'';
  $('sub').textContent=s.mode==='friends'?'Pick a cheeky opener, shuffle, send it to a mate or their partner from your own phone.':'Pick a tone, shuffle, send it to your partner from your own phone.';
 }
 $('shuffle').onclick=()=>{const n=bank()[s.tone].length;s.i=(s.i+1+Math.floor(Math.random()*(n-1)))%n;$('done').textContent='';snap();draw()};
@@ -169,11 +173,13 @@ $('mask').onclick=async()=>{
 $('link').addEventListener('input',e=>{s.link=e.target.value||defLink();snap();paint()});
 $('name').addEventListener('input',e=>{s.name=e.target.value;snap();paint()});
 $('partner').addEventListener('input',e=>{s.partner=e.target.value;snap();paint()});
+$('linkText').addEventListener('input',e=>{s.linkText=e.target.value;snap();paint()});
 const h=window.claude?.hot,snap=()=>h?.snapshot?.(()=>s);
 const go=d=>{
  if(d&&d.mode&&(d.mode==='partner'||d.mode==='friends'))s=d;
- else if(d&&d.tone&&PARTNER[d.tone])s={mode:'partner',tone:d.tone,i:d.i||0,link:d.link||DEF_PARTNER,name:d.name||'',partner:d.partner||''};
+ else if(d&&d.tone&&PARTNER[d.tone])s={mode:'partner',tone:d.tone,i:d.i||0,link:d.link||DEF_PARTNER,name:d.name||'',partner:d.partner||'',linkText:d.linkText||DEF_LINK_TEXT};
  if(s.partner==null)s.partner='';
+ if(s.linkText==null)s.linkText=DEF_LINK_TEXT;
  if(!bank()[s.tone]){s.tone=tones()[0][0];s.i=0}
  draw()};
 h?.ready?h.ready(go):go(h?.data);

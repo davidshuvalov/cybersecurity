@@ -15,11 +15,13 @@ phishing scams (Australian contacts).
   `?partner=Sam` for their spouse or partner (falls back to “your partner”).
   After a short "Loading match…" beat it reveals the prank and teases how fast
   they clicked, then runs the same style of quiz with mate-friendly copy.
-- **`send.html`** — the sender console ("The Bait Shop"). Toggle **Partner** vs
-  **Friends / FlameCheck**, pick a tone, shuffle for a randomised opener with the
-  link baked in, then copy it, copy a masked HTML hyperlink for Gmail or Outlook,
-  or open WhatsApp / email to send it **from your own phone**. In Friends mode,
-  **Their partner's name** bakes `?partner=` into the FlameCheck link.
+- **`send.html`** — the sender console ("The Bait Shop"). Opens in
+  **Friends / FlameCheck** by default, with **Partner** still available. Pick a
+  tone, shuffle for a randomised opener with the link baked in, then copy it,
+  copy a masked HTML hyperlink for Gmail or Outlook, or open WhatsApp / email to
+  send it **from your own phone**. In Friends mode, **Their partner's name**
+  bakes `?partner=` into the FlameCheck link. **Masked link text** sets the
+  hyperlink words (default “See it here”).
 
 Live (once GitHub Pages is on):
 
@@ -29,10 +31,12 @@ Live (once GitHub Pages is on):
 
 ## Sending a masked email link
 
-On `send.html`, **Copy masked link (HTML)** copies rich text such as
-`<a href="…">See it here</a>` plus a plain-text fallback. Paste that into Gmail
-or Outlook and the raw GitHub URL stays hidden behind the words "See it here".
-**Open in Email** starts a `mailto:` draft with the current opener and link.
+On `send.html`, **Copy** grabs the raw URL. **Copy masked link (HTML)** copies
+rich text such as `<a href="…">See it here</a>` (or whatever you typed in
+**Masked link text**) plus a plain-text fallback. Paste that into Gmail or
+Outlook and the raw GitHub URL stays hidden behind your custom hyperlink text.
+**WhatsApp** and **Open in Email** open ready to send with the current opener
+and link.
 
 Use this only with people you know, and only as a joke that immediately reveals
 itself on the landing page.
