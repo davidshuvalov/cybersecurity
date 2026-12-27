@@ -22,7 +22,7 @@ button{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 20px;border:
 .hook{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(10px)}}
 </style>
 <section class="hero"><div>
-<h1>You clicked the link.</h1>
+<h1 id="h1">You clicked the link.</h1>
 <p><b>Relax — nobody's cheating, there's no secret, and your parcel is fine.</b> This is a joke from someone who loves you, and you just failed the family phishing test.</p>
 <p>Also noted: you opened an anonymous link promising drama in <i>record time</i>. We'll get to what that says about you.</p>
 <svg viewBox="0 0 600 300" role="img" aria-label="A wide-eyed fish about to bite a hook baited with a message reading: you need to see this">
@@ -51,6 +51,7 @@ button{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 20px;border:
 <div class="receipt">
 <h2>Trust report</h2>
 <p class="st">● Suspicion detected</p>
+<div class="line" id="subjrow" style="display:none"><span>Subject</span><b id="subj"></b></div>
 <div class="line"><span>Curiosity</span><b>Off the charts</b></div>
 <div class="line"><span>Skepticism</span><b>Concerning</b></div>
 <div class="line"><span>Seconds spent wondering if it was a scam</span><b>~0</b></div>
@@ -88,6 +89,9 @@ button{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 20px;border:
 </div></section>
 <footer>A joke page. It asks for no personal details.</footer>
 <script>{
+const _P=new URLSearchParams(location.search),_N=(_P.get('name')||'').trim().slice(0,40);
+if(_N){const _h=document.getElementById('h1');if(_h)_h.textContent='You clicked the link, '+_N+'.';
+ const _s=document.getElementById('subj'),_r=document.getElementById('subjrow');if(_s&&_r){_s.textContent=_N;_r.style.display=''}}
 const Q=[
 ["Unknown number","Hi Mum, dropped my phone in the toilet. This is my new number. Can you pay a bill for me today?",1,"Classic family impersonation. Call the old number before you do anything."],
 ["Toll road","Your toll is overdue. Pay $6.40 today to avoid a $180 fine: toll-pay-now.example",1,"A small amount, a big threat and a link. Check your toll account in its own app."],

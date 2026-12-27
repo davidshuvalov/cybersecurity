@@ -12,8 +12,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,sys
 main{max-width:560px;margin:auto;padding:28px max(5vw,16px) 48px}
 h1{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(34px,8vw,46px);line-height:1;margin:0 0 4px}
 .sub{margin:0 0 22px;opacity:.9}
-.seg{display:flex;gap:6px;margin-bottom:18px}
-.seg button{flex:1;min-height:46px;border:0;border-radius:12px;font:800 14px Nunito,sans-serif;cursor:pointer;background:#ffffff33;color:#fff;padding:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.seg button{flex:1 1 60px;min-height:44px;border:0;border-radius:12px;font:800 13px Nunito,sans-serif;cursor:pointer;background:#ffffff33;color:#fff;padding:4px 6px}
 .seg button[aria-pressed=true]{background:var(--sun);color:#0b2a35}
 .card{background:var(--card);color:var(--cardink);border-radius:20px;padding:20px}
 .msg{font-size:19px;line-height:1.5;min-height:92px;overflow-wrap:anywhere}.msg a{color:inherit;font-weight:800}
@@ -43,6 +43,8 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 <div id="done" aria-live="polite"></div>
+<label for="name">Their name (optional)</label>
+<input id="name" type="text" autocomplete="off" placeholder="e.g. Sarah">
 <label for="link">Where the link points</label>
 <input id="link" type="url" inputmode="url" placeholder="https://...">
 </div>
@@ -51,7 +53,7 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 <ul>
 <li>Send it to <b>your own partner, from your own phone</b>. That's the whole gag — don't aim it at anyone else.</li>
 <li>Whatever they tap, they land on a page that reveals the joke and teaches them to spot scams. Nothing is collected.</li>
-<li>Keep it light. Skip the <b>Spicy</b> lines if the cheating angle is a sore spot — <b>Parcel</b> and <b>Mild</b> are the gentle ones.</li>
+<li>Keep it light. Skip the <b>Tinder</b> and <b>Spicy</b> lines if the cheating angle is a sore spot — <b>Parcel</b> and <b>Mild</b> are the gentle ones.</li>
 <li>If they panic before they click, just tell them straight away it's a prank.</li>
 </ul>
 </details>
@@ -59,11 +61,14 @@ details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:8px;font-s
 </main>
 <script>{
 const M={
- spicy:["I think you deserve to know what he's been up to. See for yourself:",
+ tinder:["Hey… I saw these Tinder screenshots of {name} and didn't know whether to send them. Look for yourself:",
+         "Not sure how to say this, but someone showed me Tinder screenshots of {name}. See for yourself:",
+         "Umm, why is {name} turning up on Tinder?? screenshots here:"],
+ spicy:["I think you deserve to know what {name} has been up to. See for yourself:",
         "Didn't know how to tell you this, but it's all here:",
-        "Someone sent me this about your husband. I'm so sorry:",
+        "Someone sent me this about {name}. I'm so sorry:",
         "I wasn't going to say anything, then I saw this:"],
- mild:["Is this your husband?? You need to see this:",
+ mild:["Is this {name}?? You need to see this:",
        "Ummm you might want to look at this:",
        "Not sure if this is real but you should see it:",
        "Babe, is this you in this??"],
@@ -75,20 +80,23 @@ const M={
          "Linkt: unpaid toll of $6.40. Avoid a $188 fine, pay now:",
          "Your delivery couldn't be completed. Reschedule here:",
          "myGov: action required on your account. Verify now:"]};
-const TONES=[["spicy","Spicy"],["mild","Mild"],["deadpan","Deadpan"],["parcel","Parcel"]];
+const TONES=[["tinder","Tinder"],["spicy","Spicy"],["mild","Mild"],["deadpan","Deadpan"],["parcel","Parcel"]];
 const DEF="https://davidshuvalov.github.io/cybersecurity/";
-let s={tone:"mild",i:1,link:DEF};
+let s={tone:"tinder",i:0,link:DEF,name:""};
 const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function line(){return M[s.tone][s.i%M[s.tone].length]}
-function text(){return line()+" "+s.link}
-function paint(){$('msg').innerHTML=esc(line())+' <a href="'+esc(s.link)+'" target="_blank" rel="noopener">'+esc(s.link)+'</a>';$('wa').href="https://wa.me/?text="+encodeURIComponent(text())}
+const nm=()=>(s.name||'').trim();
+function line(){return M[s.tone][s.i%M[s.tone].length].replace(/\{name\}/g,nm()||'them')}
+function linkOut(){return s.link+(nm()?(s.link.includes('?')?'&':'?')+'name='+encodeURIComponent(nm()):'')}
+function text(){return line()+" "+linkOut()}
+function paint(){const L=linkOut();$('msg').innerHTML=esc(line())+' <a href="'+esc(L)+'" target="_blank" rel="noopener">'+esc(L)+'</a>';$('wa').href="https://wa.me/?text="+encodeURIComponent(text())}
 function draw(){
  $('seg').replaceChildren(...TONES.map(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',s.tone===k);b.onclick=()=>{s.tone=k;s.i=Math.floor(Math.random()*M[k].length);$('done').textContent='';snap();draw()};return b}));
- paint();if($('link').value!==s.link)$('link').value=s.link;
+ paint();if($('link').value!==s.link)$('link').value=s.link;if($('name').value!==s.name)$('name').value=s.name;
 }
 $('shuffle').onclick=()=>{const n=M[s.tone].length;s.i=(s.i+1+Math.floor(Math.random()*(n-1)))%n;$('done').textContent='';snap();draw()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('done').textContent='Copied — now paste it to your partner.'}catch{$('done').textContent='Select the message above and copy it.'}};
 $('link').addEventListener('input',e=>{s.link=e.target.value||DEF;snap();paint()});
+$('name').addEventListener('input',e=>{s.name=e.target.value;snap();paint()});
 const h=window.claude?.hot,snap=()=>h?.snapshot?.(()=>s);
 const go=d=>{if(d&&d.tone&&M[d.tone])s=d;draw()};h?.ready?h.ready(go):go(h?.data);
 }</script></body></html>
